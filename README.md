@@ -1,30 +1,27 @@
 # Busted-Janum GitHub Configuration
 
-This repository contains the shared GitHub configuration and organization profile for the **Busted-Janum** GitHub organization.
+Shared GitHub configuration and reusable workflows for the
+Busted-Janum organization.
 
-## Purpose
+## Structure
 
-The `.github` repository provides a central location for organization-wide GitHub configuration, documentation, and community health files.
+- `.github/` - Shared GitHub configuration and automation.
+- `.github/workflows/` - Reusable GitHub Actions workflows.
+- `profile/` - Public GitHub organization profile.
 
-It helps maintain a consistent identity and shared standards across the organization's repositories.
+## Principles
 
-## Repository Structure
+- Centralize shared configuration and automation.
+- Keep application-specific configuration in individual repositories.
+- Separate build and deployment responsibilities.
+- Use version-controlled and reusable workflows.
+- Follow least-privilege security principles.
+- Avoid duplication across repositories.
 
-| Path                | Description                                                              |
-| ------------------- | ------------------------------------------------------------------------ |
-| `profile/README.md` | Organization profile displayed on the GitHub organization overview page. |
-| `README.md`         | Documentation for this configuration repository.                         |
+## Usage
 
-Additional organization-wide configuration files and templates may be added as needed.
+Repositories can reference shared workflows using:
 
-## Organization Profile
+`busted-janum/.github/.github/workflows/<workflow>.yaml@<ref>`
 
-The public organization profile is maintained in _A potentially unsafe link has been removed_.
-
-Changes to this file are reflected on the organization's GitHub overview page.
-
-## Maintenance
-
-This repository is maintained as part of the Busted-Janum GitHub organization.
-
-Updates should be reviewed to ensure that organization information and shared configuration remain accurate and consistent.
+Use versioned references for stable production workflows.

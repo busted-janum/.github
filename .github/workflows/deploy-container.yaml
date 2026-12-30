@@ -1,0 +1,34 @@
+name: Deploy Container
+
+on:
+  workflow_call:
+    inputs:
+      project:
+        description: Docker Compose project to deploy
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    name: Deploy ${{ inputs.project }}
+
+    runs-on:
+      - self-hosted
+      - linux
+      - x64
+      - gandalf-deploy
+
+    concurrency:
+      group: gandalf-deployment
+      cancel-in-progress: false
+
+    steps:
+      - name: Deploy container
+        env:
+          PROJECT: ${{ inputs.project }}
+        run: |
+          set -eu
+          sh /home/runner/scripts/deploy-container.sh "$PROJECT"

@@ -1,0 +1,50 @@
+name: Install Image File
+
+on:
+  workflow_call:
+    inputs:
+      project:
+        description: Docker Compose project
+        required: true
+        type: string
+
+      source:
+        description: Source file inside Docker image
+        required: true
+        type: string
+
+      destination:
+        description: Destination path
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  install:
+    name: Install ${{ inputs.project }} File
+
+    runs-on:
+      - self-hosted
+      - linux
+      - x64
+      - gandalf-deploy
+
+    concurrency:
+      group: gandalf-deployment
+      cancel-in-progress: false
+
+    steps:
+      - name: Install file from Docker image
+        env:
+          PROJECT: ${{ inputs.project }}
+          SOURCE: ${{ inputs.source }}
+          DESTINATION: ${{ inputs.destination }}
+        run: |
+          set -eu
+
+          sh /home/runner/scripts/install-image-file.sh \
+            "$PROJECT" \
+            "$SOURCE" \
+            "$DESTINATION" 
