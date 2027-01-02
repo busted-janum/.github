@@ -1,0 +1,46 @@
+name: Pull Git Repository
+
+on:
+  workflow_call:
+    inputs:
+      project:
+        description: GitHub repository name
+        required: true
+        type: string
+
+      target_path:
+        description: Local repository path
+        required: true
+        type: string
+
+      branch:
+        description: Git branch
+        required: false
+        type: string
+        default: main
+
+permissions:
+  contents: read
+
+jobs:
+  pull:
+    name: Pull Git Repository ${{ inputs.project }}
+
+    runs-on:
+      - self-hosted
+      - linux
+      - x64
+      - gandalf-deploy
+
+    steps:
+      - name: Pull Git repository
+        env:
+          PROJECT: ${{ inputs.project }}
+          TARGET_PATH: ${{ inputs.target_path }}
+          BRANCH: ${{ inputs.branch }}
+        run: |
+          set -eu
+          sh /home/runner/scripts/pull-git-repository.sh \
+            "$PROJECT" \
+            "$TARGET_PATH" \
+            "$BRANCH"
